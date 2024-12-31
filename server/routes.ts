@@ -40,6 +40,50 @@ export function registerRoutes(app: Express): Server {
     }
   });
 
+  app.post("/api/admin/verify-answer", async (req, res) => {
+    try {
+      const { answer } = req.body;
+      const [settings] = await db
+        .select()
+        .from(adminSettings)
+        .limit(1);
+
+      if (!settings) {
+        return res.status(404).send("セキュリティ設定が見つかりません");
+      }
+
+      if (answer.toLowerCase() !== settings.security_answer.toLowerCase()) {
+        return res.status(401).send("回答が正しくありません");
+      }
+
+      res.json({ success: true });
+    } catch (error) {
+      console.error("Error in answer verification:", error);
+      res.status(500).send("回答の確認中にエラーが発生しました");
+    }
+  });
+
+  app.post("/api/admin/reset-password", async (req, res) => {
+    try {
+      const { newPassword } = req.body;
+
+      if (!newPassword || newPassword.length < 6) {
+        return res.status(400).send("パスワードは6文字以上である必要があります");
+      }
+
+      // Update environment variable
+      process.env.ADMIN_PASSWORD = newPassword;
+
+      res.json({ 
+        success: true,
+        message: "パスワードが再設定されました"
+      });
+    } catch (error) {
+      console.error("Error in password reset:", error);
+      res.status(500).send("パスワードの再設定中にエラーが発生しました");
+    }
+  });
+
   app.post("/api/admin/recover", async (req, res) => {
     try {
       const { answer } = req.body;
@@ -72,6 +116,7 @@ export function registerRoutes(app: Express): Server {
       res.status(500).send("パスワードの再設定中にエラーが発生しました");
     }
   });
+
 
   app.post("/api/admin/upload", upload.single("file"), async (req, res) => {
     try {
