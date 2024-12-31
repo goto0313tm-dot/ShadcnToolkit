@@ -41,28 +41,30 @@ export function registerRoutes(app: Express): Server {
 
       const workbook = XLSX.read(req.file.buffer);
       const sheet = workbook.Sheets[workbook.SheetNames[0]];
-      const data = XLSX.utils.sheet_to_json(sheet) as any[];
+      const data = XLSX.utils.sheet_to_json(sheet, { header: 'A' }) as any[];
 
+      // Skip header row
       reviews = data.slice(1).map(row => {
         const ratings = {
-          estimateResponse: Number(row["F"]) || 0,
-          communication: Number(row["H"]) || 0,
-          smooth: Number(row["I"]) || 0,
-          price: Number(row["G"]) || 0,
-          quality: Number(row["K"]) || 0,
-          packaging: Number(row["J"]) || 0,
-          repeat: Number(row["E"]) || 0,
+          estimateResponse: Number(row['F']) || 0,
+          communication: Number(row['H']) || 0,
+          smooth: Number(row['I']) || 0,
+          price: Number(row['G']) || 0,
+          quality: Number(row['K']) || 0,
+          packaging: Number(row['J']) || 0,
+          repeat: Number(row['E']) || 0,
         };
 
         // Calculate overall rating as average of all ratings
-        const overall = Object.values(ratings).reduce((a, b) => a + b, 0) / 7;
+        const ratingValues = Object.values(ratings);
+        const overall = ratingValues.reduce((a, b) => a + b, 0) / ratingValues.length;
 
         return {
           ratings: {
             ...ratings,
             overall,
           },
-          comment: row["M"] || "",
+          comment: row['M'] || "",
         };
       });
 
