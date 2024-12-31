@@ -1,9 +1,11 @@
 import { useState } from "react";
+import { Link } from "wouter";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { useMutation } from "@tanstack/react-query";
+import { Home } from "lucide-react";
 
 export function AdminPage() {
   const [password, setPassword] = useState("");
@@ -71,52 +73,53 @@ export function AdminPage() {
     }
   });
 
-  if (!isAuthenticated) {
-    return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <Card className="w-full max-w-md mx-4">
-          <CardContent className="pt-6">
-            <h1 className="text-2xl font-bold mb-4">管理者ログイン</h1>
-            <div className="space-y-4">
-              <Input
-                type="password"
-                placeholder="パスワード"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-              <Button 
-                className="w-full"
-                onClick={() => loginMutation.mutate(password)}
-                disabled={loginMutation.isPending}
-              >
-                ログイン
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
-    );
-  }
-
   return (
     <div className="min-h-screen p-4 bg-gray-50">
       <div className="max-w-2xl mx-auto">
+        <div className="mb-4">
+          <Link href="/">
+            <Button variant="outline" className="flex items-center gap-2">
+              <Home className="w-4 h-4" />
+              レビューページへ戻る
+            </Button>
+          </Link>
+        </div>
         <Card>
           <CardContent className="pt-6">
             <h1 className="text-2xl font-bold mb-4">レビューデータ管理</h1>
-            <Input
-              type="file"
-              accept=".xlsx,.xls"
-              onChange={(e) => {
-                const file = e.target.files?.[0];
-                if (file) {
-                  uploadMutation.mutate(file);
-                }
-              }}
-            />
-            <p className="mt-2 text-sm text-gray-600">
-              Excelファイル (.xlsx, .xls) をアップロードしてください
-            </p>
+            {!isAuthenticated ? (
+              <div className="space-y-4">
+                <Input
+                  type="password"
+                  placeholder="パスワード"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+                <Button 
+                  className="w-full"
+                  onClick={() => loginMutation.mutate(password)}
+                  disabled={loginMutation.isPending}
+                >
+                  ログイン
+                </Button>
+              </div>
+            ) : (
+              <>
+                <Input
+                  type="file"
+                  accept=".xlsx,.xls"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) {
+                      uploadMutation.mutate(file);
+                    }
+                  }}
+                />
+                <p className="mt-2 text-sm text-gray-600">
+                  Excelファイル (.xlsx, .xls) をアップロードしてください
+                </p>
+              </>
+            )}
           </CardContent>
         </Card>
       </div>
