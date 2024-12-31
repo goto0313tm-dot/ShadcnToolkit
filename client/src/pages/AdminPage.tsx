@@ -6,10 +6,12 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { useMutation } from "@tanstack/react-query";
 import { Home } from "lucide-react";
+import { AdminRecoveryForm } from "@/components/AdminRecoveryForm";
 
 export function AdminPage() {
   const [password, setPassword] = useState("");
   const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [showRecovery, setShowRecovery] = useState(false);
   const { toast } = useToast();
 
   const loginMutation = useMutation({
@@ -19,11 +21,11 @@ export function AdminPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ password })
       });
-      
+
       if (!response.ok) {
         throw new Error(await response.text());
       }
-      
+
       return response.json();
     },
     onSuccess: () => {
@@ -88,21 +90,38 @@ export function AdminPage() {
           <CardContent className="pt-6">
             <h1 className="text-2xl font-bold mb-4">レビューデータ管理</h1>
             {!isAuthenticated ? (
-              <div className="space-y-4">
-                <Input
-                  type="password"
-                  placeholder="パスワード"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
+              showRecovery ? (
+                <AdminRecoveryForm
+                  onSuccess={() => {
+                    setIsAuthenticated(true);
+                    setShowRecovery(false);
+                  }}
+                  onCancel={() => setShowRecovery(false)}
                 />
-                <Button 
-                  className="w-full"
-                  onClick={() => loginMutation.mutate(password)}
-                  disabled={loginMutation.isPending}
-                >
-                  ログイン
-                </Button>
-              </div>
+              ) : (
+                <div className="space-y-4">
+                  <Input
+                    type="password"
+                    placeholder="パスワード"
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                  />
+                  <Button 
+                    className="w-full"
+                    onClick={() => loginMutation.mutate(password)}
+                    disabled={loginMutation.isPending}
+                  >
+                    ログイン
+                  </Button>
+                  <Button
+                    variant="link"
+                    className="w-full"
+                    onClick={() => setShowRecovery(true)}
+                  >
+                    パスワードを忘れた場合
+                  </Button>
+                </div>
+              )
             ) : (
               <>
                 <Input
