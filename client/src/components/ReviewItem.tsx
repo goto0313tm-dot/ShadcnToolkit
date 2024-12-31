@@ -1,0 +1,70 @@
+import { Card, CardContent } from "@/components/ui/card";
+import { StarRating } from "@/components/ui/star-rating";
+
+interface RatingItem {
+  label: string;
+  value: number;
+}
+
+interface ReviewItemProps {
+  ratings: {
+    overall: number;
+    estimateResponse: number;
+    communication: number;
+    smooth: number;
+    price: number;
+    quality: number;
+    packaging: number;
+    repeat: number;
+  };
+  comment: string;
+}
+
+export function ReviewItem({ ratings, comment }: ReviewItemProps) {
+  const detailRatings: RatingItem[] = [
+    { label: "見積もりの\n返信速度", value: ratings.estimateResponse },
+    { label: "やり取りの\n丁寧さ", value: ratings.communication },
+    { label: "やり取りの\nスムーズさ", value: ratings.smooth },
+    { label: "価格", value: ratings.price },
+    { label: "品質", value: ratings.quality },
+    { label: "梱包", value: ratings.packaging },
+    { label: "リピート\n可能性", value: ratings.repeat },
+  ];
+
+  return (
+    <Card className="w-full mb-4">
+      <CardContent className="pt-6">
+        <div className="grid grid-cols-12 gap-4">
+          {/* Overall Rating */}
+          <div className="col-span-4 pr-4">
+            <div className="text-lg font-bold mb-2">総合</div>
+            <div className="flex items-center gap-2">
+              <span className="text-xl font-bold">{ratings.overall.toFixed(1)}</span>
+              <StarRating rating={ratings.overall} size="lg" />
+            </div>
+          </div>
+
+          {/* Detailed Ratings */}
+          <div className="col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-4">
+            {detailRatings.map((rating, index) => (
+              <div key={index} className="text-sm">
+                <div className="whitespace-pre-line text-xs mb-1">{rating.label}</div>
+                <div className="flex items-center gap-1">
+                  <span className="font-bold">{rating.value.toFixed(1)}</span>
+                  <StarRating rating={rating.value} size="sm" />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Comment */}
+        {comment && (
+          <div className="mt-4 text-sm text-gray-600">
+            {comment}
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
