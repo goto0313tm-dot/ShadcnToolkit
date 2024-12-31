@@ -3,26 +3,10 @@ import { createServer, type Server } from "http";
 import multer from "multer";
 import * as XLSX from "xlsx";
 import { db } from "@db";
-import { adminSettings } from "@db/schema";
-import { eq } from "drizzle-orm";
+import { adminSettings, reviews } from "@db/schema";
+import { eq, desc } from "drizzle-orm";
 
 const upload = multer({ storage: multer.memoryStorage() });
-
-interface Review {
-  ratings: {
-    overall: number;
-    estimateResponse: number;
-    communication: number;
-    smooth: number;
-    price: number;
-    quality: number;
-    packaging: number;
-    repeat: number;
-  };
-  comment: string;
-}
-
-let reviews: Review[] = [];
 
 export function registerRoutes(app: Express): Server {
   app.post("/api/admin/login", (req, res) => {
@@ -89,7 +73,7 @@ export function registerRoutes(app: Express): Server {
     }
   });
 
-  app.post("/api/admin/upload", upload.single("file"), (req, res) => {
+  app.post("/api/admin/upload", upload.single("file"), async (req, res) => {
     try {
       if (!req.file) {
         return res.status(400).send("ファイルがアップロードされていません");
@@ -99,10 +83,13 @@ export function registerRoutes(app: Express): Server {
       const sheet = workbook.Sheets[workbook.SheetNames[0]];
       const data = XLSX.utils.sheet_to_json(sheet, { header: 'A' }) as any[];
 
-      // Skip header row
-      reviews = data.slice(1).map(row => {
+      // Delete existing reviews
+      await db.delete(reviews);
+
+      // Skip header row and process each review
+      const processedReviews = data.slice(1).map(row => {
         const ratings = {
-          estimateResponse: Number(row['F']) || 0,
+          estimate_response: Number(row['F']) || 0,
           communication: Number(row['H']) || 0,
           smooth: Number(row['I']) || 0,
           price: Number(row['G']) || 0,
@@ -116,23 +103,46 @@ export function registerRoutes(app: Express): Server {
         const overall = ratingValues.reduce((a, b) => a + b, 0) / ratingValues.length;
 
         return {
-          ratings: {
-            ...ratings,
-            overall,
-          },
+          ...ratings,
+          overall,
           comment: row['M'] || "",
         };
       });
 
-      res.json({ success: true, count: reviews.length });
+      // Insert new reviews
+      await db.insert(reviews).values(processedReviews);
+
+      res.json({ success: true, count: processedReviews.length });
     } catch (error) {
       console.error("Excel processing error:", error);
       res.status(500).send("Excelファイルの処理中にエラーが発生しました");
     }
   });
 
-  app.get("/api/reviews", (_req, res) => {
-    res.json(reviews);
+  app.get("/api/reviews", async (_req, res) => {
+    try {
+      const reviewsData = await db.select().from(reviews).orderBy(desc(reviews.id));
+
+      // Transform the data to match the frontend expected format
+      const transformedReviews = reviewsData.map(review => ({
+        ratings: {
+          overall: Number(review.overall),
+          estimateResponse: Number(review.estimate_response),
+          communication: Number(review.communication),
+          smooth: Number(review.smooth),
+          price: Number(review.price),
+          quality: Number(review.quality),
+          packaging: Number(review.packaging),
+          repeat: Number(review.repeat),
+        },
+        comment: review.comment || "",
+      }));
+
+      res.json(transformedReviews);
+    } catch (error) {
+      console.error("Error fetching reviews:", error);
+      res.status(500).send("レビューの取得中にエラーが発生しました");
+    }
   });
 
   const httpServer = createServer(app);

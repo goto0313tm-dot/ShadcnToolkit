@@ -1,4 +1,4 @@
-import { pgTable, text, serial } from "drizzle-orm/pg-core";
+import { pgTable, text, serial, numeric } from "drizzle-orm/pg-core";
 import { createInsertSchema, createSelectSchema } from "drizzle-zod";
 
 export const users = pgTable("users", {
@@ -23,3 +23,21 @@ export const insertAdminSettingsSchema = createInsertSchema(adminSettings);
 export const selectAdminSettingsSchema = createSelectSchema(adminSettings);
 export type InsertAdminSettings = typeof adminSettings.$inferInsert;
 export type SelectAdminSettings = typeof adminSettings.$inferSelect;
+
+export const reviews = pgTable("reviews", {
+  id: serial("id").primaryKey(),
+  estimate_response: numeric("estimate_response").notNull(),
+  communication: numeric("communication").notNull(),
+  smooth: numeric("smooth").notNull(),
+  price: numeric("price").notNull(),
+  quality: numeric("quality").notNull(),
+  packaging: numeric("packaging").notNull(),
+  repeat: numeric("repeat").notNull(),
+  overall: numeric("overall").notNull(),
+  comment: text("comment"),
+});
+
+export const insertReviewSchema = createInsertSchema(reviews);
+export const selectReviewSchema = createSelectSchema(reviews);
+export type InsertReview = typeof reviews.$inferInsert;
+export type SelectReview = typeof reviews.$inferSelect;
