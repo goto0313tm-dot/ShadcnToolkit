@@ -34,9 +34,9 @@ export function ReviewItem({ ratings, comment }: ReviewItemProps) {
   return (
     <Card className="w-full mb-4">
       <CardContent className="pt-6">
-        <div className="grid grid-cols-12 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
           {/* Overall Rating */}
-          <div className="col-span-4 pr-4">
+          <div className="md:col-span-4 pr-4">
             <div className="text-lg font-bold mb-2">総合</div>
             <div className="flex items-center gap-2">
               <span className="text-xl font-bold">{ratings.overall.toFixed(1)}</span>
@@ -45,16 +45,18 @@ export function ReviewItem({ ratings, comment }: ReviewItemProps) {
           </div>
 
           {/* Detailed Ratings */}
-          <div className="col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-4">
-            {detailRatings.map((rating, index) => (
-              <div key={index} className="text-sm">
-                <div className="whitespace-pre-line text-xs mb-1">{rating.label}</div>
-                <div className="flex items-center gap-1">
-                  <span className="font-bold">{rating.value.toFixed(1)}</span>
-                  <StarRating rating={rating.value} size="sm" />
+          <div className="md:col-span-8">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+              {detailRatings.map((rating, index) => (
+                <div key={index} className="text-sm">
+                  <div className="whitespace-pre-line text-xs mb-1">{rating.label}</div>
+                  <div className="flex items-center gap-1">
+                    <span className="font-bold">{rating.value.toFixed(1)}</span>
+                    <StarRating rating={rating.value} size="sm" />
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
 
