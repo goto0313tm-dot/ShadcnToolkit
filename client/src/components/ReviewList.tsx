@@ -71,8 +71,10 @@ export function ReviewList({ reviews }: ReviewListProps) {
         <Card className="mb-8 bg-blue-50 border border-blue-200 shadow-lg">
           <CardContent className="pt-6">
             <div className="text-center mb-6">
-              <h2 className="text-2xl font-bold text-gray-800 mb-2">全体評価</h2>
-              <p className="text-gray-600">レビュー数: {reviews.length}件</p>
+              <h2 className="text-2xl font-bold text-gray-800 mb-3">全体評価</h2>
+              <div className="inline-block bg-blue-600 text-white px-6 py-2 rounded-full shadow-md">
+                <span className="text-lg font-bold">レビュー数: {reviews.length}件</span>
+              </div>
             </div>
             
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
