@@ -68,11 +68,11 @@ export function ReviewList({ reviews }: ReviewListProps) {
       
       {/* Overall Rating Summary */}
       {overallRatings && (
-        <Card className="mb-8 bg-blue-50 border border-blue-200 shadow-lg">
+        <Card className="mb-8 bg-gray-50 border border-gray-200 shadow-lg">
           <CardContent className="pt-6">
             <div className="text-center mb-6">
               <h2 className="text-2xl font-bold text-gray-800 mb-3">全体評価</h2>
-              <div className="inline-block bg-blue-600 text-white px-6 py-2 rounded-full shadow-md">
+              <div className="inline-block bg-gray-600 text-white px-6 py-2 rounded-full shadow-md">
                 <span className="text-lg font-bold">レビュー数: {reviews.length}件</span>
               </div>
             </div>
@@ -83,7 +83,7 @@ export function ReviewList({ reviews }: ReviewListProps) {
                 <div className="bg-white rounded-xl p-6 shadow-md border">
                   <div className="text-lg font-bold text-gray-700 mb-3">総合</div>
                   <div className="flex flex-col items-center gap-3">
-                    <span className="text-4xl font-bold text-blue-600">{overallRatings.overall.toFixed(1)}</span>
+                    <span className="text-4xl font-bold text-gray-700">{overallRatings.overall.toFixed(1)}</span>
                     <StarRating rating={overallRatings.overall} size="lg" />
                     <div className="text-sm text-gray-500">5.0点満点</div>
                   </div>
@@ -107,7 +107,7 @@ export function ReviewList({ reviews }: ReviewListProps) {
                       <div key={index} className="text-center p-3 bg-gray-50 rounded-lg">
                         <div className="whitespace-pre-line text-xs mb-2 text-gray-600 font-medium">{rating.label}</div>
                         <div className="flex flex-col items-center gap-1">
-                          <span className="text-lg font-bold text-blue-600">{rating.value.toFixed(1)}</span>
+                          <span className="text-lg font-bold text-gray-700">{rating.value.toFixed(1)}</span>
                           <StarRating rating={rating.value} size="sm" />
                         </div>
                       </div>
