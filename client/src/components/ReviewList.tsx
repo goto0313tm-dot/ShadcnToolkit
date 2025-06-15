@@ -68,44 +68,61 @@ export function ReviewList({ reviews }: ReviewListProps) {
       
       {/* Overall Rating Summary */}
       {overallRatings && (
-        <Card className="mb-8">
+        <Card className="mb-8 bg-gradient-to-br from-blue-50 to-indigo-100 border-2 border-blue-200 shadow-xl">
           <CardContent className="pt-6">
-            <div className="text-center mb-6">
-              <h2 className="text-2xl font-bold mb-2">全体評価</h2>
-              <p className="text-gray-600">レビュー数: {reviews.length}件</p>
+            <div className="text-center mb-8">
+              <div className="inline-block bg-white rounded-full px-6 py-2 shadow-md mb-4">
+                <h2 className="text-3xl font-bold text-gray-800 mb-1">全体評価</h2>
+                <p className="text-blue-600 font-semibold">レビュー数: {reviews.length}件</p>
+              </div>
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
-              {/* Overall Rating */}
-              <div className="md:col-span-4 text-center md:pr-4">
-                <div className="text-lg font-bold mb-2">総合</div>
-                <div className="flex items-center justify-center gap-2">
-                  <span className="text-3xl font-bold">{overallRatings.overall.toFixed(1)}</span>
-                  <StarRating rating={overallRatings.overall} size="lg" />
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-6">
+              {/* Overall Rating - Enhanced */}
+              <div className="lg:col-span-1 text-center">
+                <div className="bg-white rounded-2xl p-6 shadow-lg border border-blue-100">
+                  <div className="text-xl font-bold text-gray-700 mb-3">総合評価</div>
+                  <div className="flex flex-col items-center gap-3">
+                    <span className="text-5xl font-bold text-blue-600">{overallRatings.overall.toFixed(1)}</span>
+                    <StarRating rating={overallRatings.overall} size="lg" />
+                    <div className="text-sm text-gray-500 font-medium">5.0点満点</div>
+                  </div>
                 </div>
               </div>
 
-              {/* Detailed Average Ratings */}
-              <div className="md:col-span-8">
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                  {[
-                    { label: "見積もりの\n返信速度", value: overallRatings.estimateResponse },
-                    { label: "やり取りの\n丁寧さ", value: overallRatings.communication },
-                    { label: "やり取りの\nスムーズさ", value: overallRatings.smooth },
-                    { label: "価格", value: overallRatings.price },
-                    { label: "品質", value: overallRatings.quality },
-                    { label: "梱包", value: overallRatings.packaging },
-                    { label: "リピート\n可能性", value: overallRatings.repeat },
-                  ].map((rating, index) => (
-                    <div key={index} className="text-sm text-center">
-                      <div className="whitespace-pre-line text-xs mb-1">{rating.label}</div>
-                      <div className="flex items-center justify-center gap-1">
-                        <span className="font-bold">{rating.value.toFixed(1)}</span>
-                        <StarRating rating={rating.value} size="sm" />
+              {/* Detailed Average Ratings - Enhanced */}
+              <div className="lg:col-span-2">
+                <div className="bg-white rounded-2xl p-6 shadow-lg border border-blue-100">
+                  <div className="text-lg font-bold text-gray-700 mb-4 text-center">項目別評価</div>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+                    {[
+                      { label: "見積もりの\n返信速度", value: overallRatings.estimateResponse },
+                      { label: "やり取りの\n丁寧さ", value: overallRatings.communication },
+                      { label: "やり取りの\nスムーズさ", value: overallRatings.smooth },
+                      { label: "価格", value: overallRatings.price },
+                      { label: "品質", value: overallRatings.quality },
+                      { label: "梱包", value: overallRatings.packaging },
+                      { label: "リピート\n可能性", value: overallRatings.repeat },
+                    ].map((rating, index) => (
+                      <div key={index} className="text-center p-3 bg-gray-50 rounded-xl hover:bg-blue-50 transition-colors">
+                        <div className="whitespace-pre-line text-xs mb-2 text-gray-600 font-medium">{rating.label}</div>
+                        <div className="flex flex-col items-center gap-1">
+                          <span className="text-lg font-bold text-blue-600">{rating.value.toFixed(1)}</span>
+                          <StarRating rating={rating.value} size="sm" />
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    ))}
+                  </div>
                 </div>
+              </div>
+            </div>
+
+            {/* Additional Visual Enhancement */}
+            <div className="text-center">
+              <div className="inline-flex items-center gap-2 bg-white/70 rounded-full px-4 py-2 text-sm font-medium text-gray-600">
+                <div className="w-2 h-2 bg-blue-400 rounded-full"></div>
+                すべてのお客様からの評価を集計
+                <div className="w-2 h-2 bg-blue-400 rounded-full"></div>
               </div>
             </div>
           </CardContent>
