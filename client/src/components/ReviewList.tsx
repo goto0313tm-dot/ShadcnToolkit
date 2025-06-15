@@ -68,81 +68,54 @@ export function ReviewList({ reviews }: ReviewListProps) {
       
       {/* Overall Rating Summary */}
       {overallRatings && (
-        <div className="mb-12 relative">
-          {/* Background decorative elements */}
-          <div className="absolute inset-0 bg-gradient-to-r from-purple-100 via-blue-50 to-indigo-100 rounded-3xl opacity-60"></div>
-          <div className="absolute top-4 left-8 w-20 h-20 bg-gradient-to-br from-blue-200 to-purple-200 rounded-full opacity-30 blur-xl"></div>
-          <div className="absolute bottom-4 right-8 w-16 h-16 bg-gradient-to-br from-indigo-200 to-pink-200 rounded-full opacity-30 blur-xl"></div>
-          
-          <Card className="relative bg-white/80 backdrop-blur-sm border-0 shadow-2xl rounded-3xl overflow-hidden">
-            <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-indigo-500"></div>
+        <Card className="mb-8 bg-blue-50 border border-blue-200 shadow-lg">
+          <CardContent className="pt-6">
+            <div className="text-center mb-6">
+              <h2 className="text-2xl font-bold text-gray-800 mb-2">全体評価</h2>
+              <p className="text-gray-600">レビュー数: {reviews.length}件</p>
+            </div>
             
-            <CardContent className="pt-8 pb-8">
-              <div className="text-center mb-10">
-                <div className="inline-flex items-center gap-3 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-full px-8 py-4 shadow-lg mb-4">
-                  <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
-                  <h2 className="text-3xl font-bold">全体評価</h2>
-                  <div className="w-2 h-2 bg-white rounded-full animate-pulse"></div>
-                </div>
-                <p className="text-slate-600 font-medium text-lg">レビュー数: <span className="text-blue-600 font-bold">{reviews.length}件</span></p>
-              </div>
-              
-              <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 mb-8">
-                {/* Overall Rating - Ultra Enhanced */}
-                <div className="lg:col-span-2 text-center">
-                  <div className="relative bg-gradient-to-br from-blue-50 to-indigo-100 rounded-3xl p-8 shadow-xl border border-blue-200/50 hover:shadow-2xl transition-all duration-300">
-                    <div className="absolute -top-3 -left-3 w-6 h-6 bg-gradient-to-br from-yellow-400 to-orange-500 rounded-full shadow-lg"></div>
-                    <div className="absolute -top-1 -right-1 w-4 h-4 bg-gradient-to-br from-pink-400 to-purple-500 rounded-full shadow-lg"></div>
-                    
-                    <div className="text-2xl font-bold text-slate-700 mb-4 tracking-wide">総合評価</div>
-                    <div className="flex flex-col items-center gap-4">
-                      <div className="relative">
-                        <div className="absolute inset-0 bg-gradient-to-r from-blue-600 to-purple-600 rounded-full blur-lg opacity-20 scale-110"></div>
-                        <span className="relative text-6xl font-black bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
-                          {overallRatings.overall.toFixed(1)}
-                        </span>
-                      </div>
-                      <div className="transform hover:scale-110 transition-transform duration-200">
-                        <StarRating rating={overallRatings.overall} size="lg" />
-                      </div>
-                      <div className="text-sm text-slate-500 font-semibold bg-white/60 px-3 py-1 rounded-full">5.0点満点</div>
-                    </div>
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+              {/* Overall Rating */}
+              <div className="md:col-span-4 text-center">
+                <div className="bg-white rounded-xl p-6 shadow-md border">
+                  <div className="text-lg font-bold text-gray-700 mb-3">総合</div>
+                  <div className="flex flex-col items-center gap-3">
+                    <span className="text-4xl font-bold text-blue-600">{overallRatings.overall.toFixed(1)}</span>
+                    <StarRating rating={overallRatings.overall} size="lg" />
+                    <div className="text-sm text-gray-500">5.0点満点</div>
                   </div>
                 </div>
+              </div>
 
-                {/* Detailed Average Ratings - Ultra Enhanced */}
-                <div className="lg:col-span-3">
-                  <div className="bg-gradient-to-br from-slate-50 to-blue-50 rounded-3xl p-8 shadow-xl border border-slate-200/50">
-                    <div className="text-2xl font-bold text-slate-700 mb-6 text-center tracking-wide">項目別評価</div>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
-                      {[
-                        { label: "見積もりの\n返信速度", value: overallRatings.estimateResponse, color: "from-emerald-500 to-teal-600" },
-                        { label: "やり取りの\n丁寧さ", value: overallRatings.communication, color: "from-blue-500 to-cyan-600" },
-                        { label: "やり取りの\nスムーズさ", value: overallRatings.smooth, color: "from-purple-500 to-violet-600" },
-                        { label: "価格", value: overallRatings.price, color: "from-orange-500 to-red-500" },
-                        { label: "品質", value: overallRatings.quality, color: "from-rose-500 to-pink-600" },
-                        { label: "梱包", value: overallRatings.packaging, color: "from-indigo-500 to-blue-600" },
-                        { label: "リピート\n可能性", value: overallRatings.repeat, color: "from-green-500 to-emerald-600" },
-                      ].map((rating, index) => (
-                        <div key={index} className="group text-center p-4 bg-white rounded-2xl shadow-md hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1 border border-slate-100">
-                          <div className="whitespace-pre-line text-xs mb-3 text-slate-600 font-semibold leading-tight">{rating.label}</div>
-                          <div className="flex flex-col items-center gap-2">
-                            <span className={`text-xl font-bold bg-gradient-to-r ${rating.color} bg-clip-text text-transparent`}>
-                              {rating.value.toFixed(1)}
-                            </span>
-                            <div className="transform group-hover:scale-110 transition-transform duration-200">
-                              <StarRating rating={rating.value} size="sm" />
-                            </div>
-                          </div>
+              {/* Detailed Average Ratings */}
+              <div className="md:col-span-8">
+                <div className="bg-white rounded-xl p-6 shadow-md border">
+                  <div className="text-lg font-bold text-gray-700 mb-4 text-center">項目別評価</div>
+                  <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
+                    {[
+                      { label: "見積もりの\n返信速度", value: overallRatings.estimateResponse },
+                      { label: "やり取りの\n丁寧さ", value: overallRatings.communication },
+                      { label: "やり取りの\nスムーズさ", value: overallRatings.smooth },
+                      { label: "価格", value: overallRatings.price },
+                      { label: "品質", value: overallRatings.quality },
+                      { label: "梱包", value: overallRatings.packaging },
+                      { label: "リピート\n可能性", value: overallRatings.repeat },
+                    ].map((rating, index) => (
+                      <div key={index} className="text-center p-3 bg-gray-50 rounded-lg">
+                        <div className="whitespace-pre-line text-xs mb-2 text-gray-600 font-medium">{rating.label}</div>
+                        <div className="flex flex-col items-center gap-1">
+                          <span className="text-lg font-bold text-blue-600">{rating.value.toFixed(1)}</span>
+                          <StarRating rating={rating.value} size="sm" />
                         </div>
-                      ))}
-                    </div>
+                      </div>
+                    ))}
                   </div>
                 </div>
               </div>
-            </CardContent>
-          </Card>
-        </div>
+            </div>
+          </CardContent>
+        </Card>
       )}
 
       {/* Individual Reviews */}
