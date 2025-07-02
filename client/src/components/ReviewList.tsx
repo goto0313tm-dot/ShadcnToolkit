@@ -63,8 +63,14 @@ export function ReviewList({ reviews }: ReviewListProps) {
   const overallRatings = calculateOverallRatings();
 
   return (
-    <div className="max-w-5xl mx-auto px-4 py-6">
-      <h1 className="text-xl md:text-2xl font-bold mb-6 text-center">WIGCUTご利用者様の声</h1>
+    <main className="max-w-5xl mx-auto px-4 py-6">
+      <header className="text-center mb-8">
+        <h1 className="text-2xl md:text-3xl font-bold mb-4 text-gray-800">WIGCUTご利用者様の声</h1>
+        <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+          WIGCUTをご利用いただいたお客様からの実際のレビューと評価をご覧いただけます。
+          見積もり対応、品質、価格、サービスなど項目別の詳細評価を掲載しています。
+        </p>
+      </header>
       
       {/* Overall Rating Summary */}
       {overallRatings && (
@@ -121,11 +127,12 @@ export function ReviewList({ reviews }: ReviewListProps) {
       )}
 
       {/* Individual Reviews */}
-      <div className="space-y-4">
+      <section className="space-y-4">
+        <h2 className="text-xl font-bold text-gray-800 mb-4">お客様のレビュー一覧</h2>
         {reviews.map((review, index) => (
           <ReviewItem key={index} {...review} />
         ))}
-      </div>
-    </div>
+      </section>
+    </main>
   );
 }

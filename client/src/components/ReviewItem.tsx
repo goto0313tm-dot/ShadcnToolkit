@@ -31,18 +31,42 @@ export function ReviewItem({ ratings, comment }: ReviewItemProps) {
     { label: "リピート\n可能性", value: ratings.repeat },
   ];
 
+  // Generate structured data for each review
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "Review",
+    "reviewRating": {
+      "@type": "Rating",
+      "ratingValue": ratings.overall,
+      "bestRating": "5",
+      "worstRating": "1"
+    },
+    "reviewBody": comment,
+    "itemReviewed": {
+      "@type": "Organization",
+      "name": "WIGCUT"
+    }
+  };
+
   return (
-    <Card className="w-full mb-4">
-      <CardContent className="pt-6">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
-          {/* Overall Rating */}
-          <div className="md:col-span-4 pr-4">
-            <div className="text-lg font-bold mb-2">総合</div>
-            <div className="flex items-center gap-2">
-              <span className="text-xl font-bold">{ratings.overall.toFixed(1)}</span>
-              <StarRating rating={ratings.overall} size="lg" />
+    <article className="w-full mb-4" itemScope itemType="https://schema.org/Review">
+      <script 
+        type="application/ld+json" 
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+      />
+      <Card className="w-full">
+        <CardContent className="pt-6">
+          <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
+            {/* Overall Rating */}
+            <div className="md:col-span-4 pr-4">
+              <div className="text-lg font-bold mb-2">総合評価</div>
+              <div className="flex items-center gap-2" itemProp="reviewRating" itemScope itemType="https://schema.org/Rating">
+                <span className="text-xl font-bold" itemProp="ratingValue">{ratings.overall.toFixed(1)}</span>
+                <StarRating rating={ratings.overall} size="lg" />
+                <meta itemProp="bestRating" content="5" />
+                <meta itemProp="worstRating" content="1" />
+              </div>
             </div>
-          </div>
 
           {/* Detailed Ratings */}
           <div className="md:col-span-8">
@@ -62,11 +86,12 @@ export function ReviewItem({ ratings, comment }: ReviewItemProps) {
 
         {/* Comment */}
         {comment && (
-          <div className="mt-4 text-sm text-gray-600">
+          <div className="mt-4 text-sm text-gray-600" itemProp="reviewBody">
             {comment}
           </div>
         )}
       </CardContent>
     </Card>
+    </article>
   );
 }
