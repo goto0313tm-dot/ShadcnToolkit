@@ -97,9 +97,16 @@ export function ReviewList({ reviews }: ReviewListProps) {
       {/* Breadcrumb Navigation */}
       <nav aria-label="パンくずリスト" className="mb-6">
         <ol className="flex items-center space-x-2 text-sm text-gray-600">
-          <li>ホーム</li>
+          <li>
+            <a 
+              href="https://www.wigcut.com/" 
+              className="text-gray-600 hover:text-gray-800 hover:underline transition-colors"
+            >
+              ホーム
+            </a>
+          </li>
           <li className="text-gray-400">›</li>
-          <li className="text-gray-800 font-medium">カスタマーレビュー</li>
+          <li className="text-gray-800 font-medium">口コミ</li>
         </ol>
       </nav>
 
