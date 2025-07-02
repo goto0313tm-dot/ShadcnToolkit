@@ -88,10 +88,10 @@ export function ReviewList({ reviews }: ReviewListProps) {
       
       <header className="text-center mb-8">
         <h1 className="text-2xl md:text-3xl font-bold mb-4 text-gray-800">WIGCUTご利用者様の声</h1>
-        <p className="text-lg text-gray-600 max-w-2xl mx-auto">
-          WIGCUTをご利用いただいたお客様からの実際のレビューと評価をご覧いただけます。
-          見積もり対応、品質、価格、サービスなど項目別の詳細評価を掲載しています。
-        </p>
+        <div className="text-lg text-gray-600 max-w-2xl mx-auto space-y-2">
+          <p>WIGCUTをご利用いただいたお客様からの口コミレビューです。</p>
+          <p>見積もり対応、品質、価格、サービスなど項目別の詳細評価を掲載しています。</p>
+        </div>
       </header>
       
       {/* Breadcrumb Navigation */}
