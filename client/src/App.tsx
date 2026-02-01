@@ -1,6 +1,7 @@
 import { Switch, Route } from "wouter";
 import { ReviewPage } from "./pages/ReviewPage";
 import { AdminPage } from "./pages/AdminPage";
+import { CasePage } from "./pages/CasePage";
 import { Card, CardContent } from "@/components/ui/card";
 import { AlertCircle } from "lucide-react";
 
@@ -8,6 +9,7 @@ function App() {
   return (
     <Switch>
       <Route path="/" component={ReviewPage} />
+      <Route path="/cases" component={CasePage} />
       <Route path="/admin" component={AdminPage} />
       <Route component={NotFound} />
     </Switch>
